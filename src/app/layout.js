@@ -13,34 +13,28 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600'],
 });
 
+
 export const metadata = {
   metadataBase: new URL("https://undangan-nikah-gold-one.vercel.app"),
-  title: "Undangan Pernikahan — Dimas & Nabila",
+  title: "Portofolio Undangan Pernikahan Digital",
   description:
-    "Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami.",
+    "Jasa pembuatan undangan pernikahan online modern lengkap dengan RSVP real-time, amplop digital, dan generator sebar WhatsApp.",
   openGraph: {
-    title: "The Wedding of Dimas & Nabila",
+    title: "Portofolio Undangan Pernikahan Digital",
     description:
-      "Minggu, 27 Desember 2026 • Klik tautan untuk membuka undangan dan konfirmasi kehadiran.",
+      "Lihat katalog demo undangan pernikahan online modern & elegan.",
     url: "https://undangan-nikah-gold-one.vercel.app",
-    siteName: "Undangan Pernikahan Dimas & Nabila",
+    siteName: "Undangan Pernikahan Digital",
     images: [
       {
         url: "/images/prewed-1.jpeg",
         width: 1200,
         height: 630,
-        alt: "Undangan Pernikahan Dimas & Nabila",
+        alt: "Portofolio Undangan Pernikahan Digital",
       },
     ],
     locale: "id_ID",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Wedding of Dimas & Nabila",
-    description:
-      "Minggu, 27 Desember 2026 • Klik tautan untuk membuka undangan.",
-    images: ["/images/prewed-1.jpeg"],
   },
 };
 

@@ -1,50 +1,69 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import './kirim.css';
+import { useState, useEffect } from "react";
+import { clients } from "../../data/clients";
+import "./kirim.css";
+
+const clientList = Object.values(clients);
 
 export default function KirimUndanganPage() {
+  const [selectedSlug, setSelectedSlug] = useState(clientList[0].slug);
   const [baseUrl, setBaseUrl] = useState(
-    'https://undangan-nikah-gold-one.vercel.app'
+    "https://undangan-nikah-gold-one.vercel.app",
   );
   const [guestInput, setGuestInput] = useState(
-    'Bagas\nCalysta\nBagas & Calysta\nBudi Santoso & Keluarga'
+    "Bagas\nCalysta\nBagas & Calysta\nBudi Santoso & Keluarga",
   );
   const [templatePesan, setTemplatePesan] = useState(
-`Kepada Yth.
+    `Kepada Yth.
 Bapak/Ibu/Saudara/i *[nama]*
 
 Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
 
-*Dimas & Nabila*
+*[mempelai]*
 
 Info lengkap & konfirmasi kehadiran dapat diakses melalui tautan berikut:
 [link]
 
 Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
 
-Terima kasih.`
+Terima kasih.`,
   );
   const [copiedId, setCopiedId] = useState(null);
 
-  // Memecah teks menjadi daftar nama (1 baris = 1 tamu)
-  const daftarTamu = guestInput
-    .split('\n')
-    .map((nama) => nama.trim())
-    .filter((nama) => nama !== '');
+  
+  // Otomatis pilih klien jika dibuka lewat /kirim?client=andi-siti
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const clientParam = params.get("client");
+    if (!clientParam || !clients[clientParam]) return;
 
-  // Membuat link otomatis yang aman untuk spasi dan tanda "&"
+    const timer = setTimeout(() => {
+      setSelectedSlug(clientParam);
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const activeClient = clients[selectedSlug] || clientList[0];
+  const namaMempelai = `${activeClient.namaPanggilanPria} & ${activeClient.namaPanggilanWanita}`;
+
+  const daftarTamu = guestInput
+    .split("\n")
+    .map((nama) => nama.trim())
+    .filter((nama) => nama !== "");
+
   const buatLink = (nama) => {
-    const cleanUrl = baseUrl.replace(/\/$/, '');
-    return `${cleanUrl}/?to=${encodeURIComponent(nama)}`;
+    const cleanUrl = baseUrl.replace(/\/$/, "");
+    return `${cleanUrl}/${activeClient.slug}?to=${encodeURIComponent(nama)}`;
   };
 
-  // Menggabungkan nama dan link ke dalam template pesan WA
   const buatPesan = (nama) => {
     const link = buatLink(nama);
     return templatePesan
-      .replaceAll('[nama]', nama)
-      .replaceAll('[link]', link);
+      .replaceAll("[nama]", nama)
+      .replaceAll("[mempelai]", namaMempelai)
+      .replaceAll("[link]", link);
   };
 
   const handleCopy = (teks, id) => {
@@ -56,7 +75,7 @@ Terima kasih.`
   const handleShareWA = (nama) => {
     const pesan = buatPesan(nama);
     const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(pesan)}`;
-    window.open(waUrl, '_blank');
+    window.open(waUrl, "_blank");
   };
 
   return (
@@ -64,14 +83,30 @@ Terima kasih.`
       <header className="kirim-header">
         <h1>Generator Link Undangan WA</h1>
         <p>
-          Ketik daftar nama tamu di bawah (1 nama per baris), lalu kirim
-          langsung ke WhatsApp.
+          Pilih pasangan mempelai, ketik daftar nama tamu (1 nama per baris),
+          lalu kirim langsung ke WhatsApp.
         </p>
       </header>
 
       <section className="kirim-card">
         <div className="form-group">
-          <label htmlFor="baseUrl">Alamat Website Undangan</label>
+          <label htmlFor="clientSelect">Pilih Pasangan Mempelai</label>
+          <select
+            id="clientSelect"
+            value={selectedSlug}
+            onChange={(e) => setSelectedSlug(e.target.value)}
+          >
+            {clientList.map((item) => (
+              <option key={item.slug} value={item.slug}>
+                {item.namaPanggilanPria} & {item.namaPanggilanWanita} (/
+                {item.slug})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="baseUrl">Domain Website Undangan</label>
           <input
             id="baseUrl"
             type="text"
@@ -98,7 +133,9 @@ Terima kasih.`
         </div>
 
         <div className="form-group">
-          <label htmlFor="templatePesan">Template Kata Pengantar WhatsApp</label>
+          <label htmlFor="templatePesan">
+            Template Kata Pengantar WhatsApp
+          </label>
           <textarea
             id="templatePesan"
             rows={8}
@@ -106,14 +143,16 @@ Terima kasih.`
             onChange={(e) => setTemplatePesan(e.target.value)}
           />
           <small>
-            Jangan hapus kode <strong>[nama]</strong> dan{' '}
-            <strong>[link]</strong> karena akan diganti otomatis.
+            Kode <strong>[nama]</strong>, <strong>[mempelai]</strong>, dan{" "}
+            <strong>[link]</strong> akan diganti otomatis.
           </small>
         </div>
       </section>
 
       <section className="result-section">
-        <h2>Daftar Siap Kirim ({daftarTamu.length})</h2>
+        <h2>
+          Daftar Siap Kirim — {namaMempelai} ({daftarTamu.length})
+        </h2>
 
         {daftarTamu.length === 0 ? (
           <p className="empty-text">
@@ -150,8 +189,8 @@ Terima kasih.`
                       onClick={() => handleCopy(pesan, `pesan-${index}`)}
                     >
                       {copiedId === `pesan-${index}`
-                        ? 'Tersalin ✓'
-                        : 'Salin Pesan'}
+                        ? "Tersalin ✓"
+                        : "Salin Pesan"}
                     </button>
                     <button
                       type="button"
@@ -159,8 +198,8 @@ Terima kasih.`
                       onClick={() => handleCopy(link, `link-${index}`)}
                     >
                       {copiedId === `link-${index}`
-                        ? 'Tersalin ✓'
-                        : 'Salin Link'}
+                        ? "Tersalin ✓"
+                        : "Salin Link"}
                     </button>
                   </div>
                 </div>

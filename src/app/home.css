@@ -1,0 +1,118 @@
+.home-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+  color: #3d3024;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.home-hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.home-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #efe9df;
+  color: #6b5742;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.home-hero h1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 2.2rem;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.home-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  color: #6b5e51;
+  line-height: 1.6;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.demo-card {
+  background: #ffffff;
+  border: 1px solid #e7e1d7;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(74, 59, 44, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-thumb {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.demo-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.demo-body h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.demo-date {
+  font-size: 0.88rem;
+  color: #7c6f63;
+  margin: 0 0 12px;
+}
+
+.demo-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-demo-primary,
+.btn-demo-secondary {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.btn-demo-primary {
+  background: #4a3b2c;
+  color: #ffffff;
+}
+
+.btn-demo-secondary {
+  background: #f3efe8;
+  color: #3d3024;
+  border: 1px solid #dcd3c6;
+}
+
+.btn-demo-primary:hover,
+.btn-demo-secondary:hover {
+  opacity: 0.88;
+}
