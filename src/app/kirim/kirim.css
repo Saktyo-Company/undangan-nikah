@@ -1,0 +1,141 @@
+.kirim-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #3d3024;
+}
+
+.kirim-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.kirim-header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+.kirim-header p {
+  font-size: 0.95rem;
+  color: #6b5e51;
+}
+
+.kirim-card {
+  background: #ffffff;
+  border: 1px solid #e7e1d7;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(74, 59, 44, 0.06);
+  margin-bottom: 32px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8d0c5;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #3d3024;
+  background: #fcfaf7;
+  box-sizing: border-box;
+}
+
+.form-group small {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #7c6f63;
+}
+
+.result-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.empty-text {
+  text-align: center;
+  color: #7c6f63;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px dashed #d8d0c5;
+}
+
+.guest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guest-item {
+  background: #ffffff;
+  border: 1px solid #e7e1d7;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guest-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guest-info a {
+  font-size: 0.82rem;
+  color: #685844;
+  word-break: break-all;
+}
+
+.guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-wa,
+.btn-secondary {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-wa {
+  background-color: #25d366;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #f3efe8;
+  color: #3d3024;
+  border: 1px solid #dcd3c6;
+}
+
+.btn-wa:hover,
+.btn-secondary:hover {
+  opacity: 0.88;
+}
