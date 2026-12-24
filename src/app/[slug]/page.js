@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { clients } from "../../data/clients";
 import WeddingInvitation from "../../components/WeddingInvitation";
+import EditorialTemplate from "../../components/templates/EditorialTemplate";
+import BotanicalTemplate from "../../components/templates/BotanicalTemplate";
 
 export function generateStaticParams() {
   return Object.keys(clients).map((slug) => ({ slug }));
@@ -52,6 +54,14 @@ export default async function ClientInvitationPage({ params }) {
 
   if (!client) {
     notFound();
+  }
+
+  if (client.tema === "minimalis-monokrom") {
+    return <EditorialTemplate client={client} />;
+  }
+
+  if (client.tema === "sage-elegan") {
+    return <BotanicalTemplate client={client} />;
   }
 
   return <WeddingInvitation client={client} />;

@@ -1,0 +1,689 @@
+.bt-wrapper {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #e4ebe2;
+  color: #2c382e;
+  font-family: var(--font-sans), sans-serif;
+}
+
+.bt-container {
+  width: 100%;
+  max-width: 480px;
+  background-color: #fbfcfa;
+  box-shadow: 0 20px 50px rgba(44, 56, 46, 0.08);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bt-leaf-svg {
+  width: 108px;
+  height: 32px;
+  color: #6b816d;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.bt-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b816d;
+}
+
+/* === COVER BINGKAI KUBAH === */
+.bt-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at top, #f3f7f1 0%, #e4ece2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+}
+
+.bt-cover.opened {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bt-cover-arch {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 220px 220px 24px 24px;
+  border: 1px solid #b9cbb7;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 18px 40px rgba(47, 63, 49, 0.08);
+}
+
+.bt-cover-arch-inner {
+  border-radius: 210px 210px 18px 18px;
+  border: 1px solid #d5e1d3;
+  background: #fbfcfa;
+  padding: 52px 26px 34px;
+  text-align: center;
+}
+
+.bt-cover-leaf {
+  margin-bottom: 14px;
+}
+
+.bt-cover-title {
+  font-family: var(--font-serif), serif;
+  font-weight: 600;
+  font-size: 2.55rem;
+  line-height: 1.1;
+  color: #2c382e;
+  margin: 14px 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bt-amp {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: #8b9f8c;
+  margin: 2px 0;
+}
+
+.bt-cover-date {
+  font-size: 0.85rem;
+  color: #5c6e5e;
+  margin-bottom: 24px;
+}
+
+.bt-guest-pill {
+  background: #f1f5ef;
+  border: 1px solid #dce6da;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.bt-guest-pill span {
+  display: block;
+  font-size: 0.72rem;
+  color: #6b7d6d;
+  margin-bottom: 4px;
+}
+
+.bt-guest-pill strong {
+  font-family: var(--font-serif), serif;
+  font-size: 1.15rem;
+  color: #2c382e;
+}
+
+.bt-btn-open {
+  width: 100%;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #4e6650;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.bt-btn-open:hover {
+  background: #394d3b;
+  transform: translateY(-1px);
+}
+
+/* === TOMBOL MUSIK === */
+.bt-music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #c9d8c7;
+  background: #4e6650;
+  color: #ffffff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(47, 63, 49, 0.22);
+}
+
+/* === HERO FOTO KUBAH === */
+.bt-hero {
+  padding: 56px 26px 40px;
+  text-align: center;
+  background: linear-gradient(180deg, #eff4ed 0%, #fbfcfa 68%);
+}
+
+.bt-hero-title {
+  font-family: var(--font-serif), serif;
+  font-size: 2.35rem;
+  font-weight: 600;
+  color: #2c382e;
+  margin: 8px 0 26px;
+}
+
+.bt-arch-photo-frame {
+  width: 268px;
+  height: 350px;
+  margin: 0 auto 24px;
+  padding: 8px;
+  border-radius: 160px 160px 20px 20px;
+  border: 1px solid #c3d3c1;
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(44, 56, 46, 0.08);
+}
+
+.bt-arch-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 152px 152px 14px 14px;
+  display: block;
+}
+
+.bt-date-chip {
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: 999px;
+  background: #e9f0e7;
+  color: #3a4f3c;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.bt-quote {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #556657;
+  font-style: italic;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.bt-quote span {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #6b816d;
+}
+
+/* === COUNTDOWN KAPSUL === */
+.bt-countdown-section {
+  padding: 10px 24px 44px;
+}
+
+.bt-countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.bt-time-pill {
+  background: #f1f5ef;
+  border: 1px solid #d5e1d3;
+  border-radius: 999px;
+  padding: 16px 6px;
+  text-align: center;
+}
+
+.bt-time-pill strong {
+  display: block;
+  font-family: var(--font-serif), serif;
+  font-size: 1.45rem;
+  color: #2c382e;
+  line-height: 1.1;
+}
+
+.bt-time-pill span {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #627564;
+}
+
+/* === SECTION UMUM === */
+.bt-section {
+  padding: 52px 24px;
+  text-align: center;
+}
+
+.bt-section-tinted {
+  background-color: #f2f6f0;
+  border-top: 1px solid #e1eae0;
+  border-bottom: 1px solid #e1eae0;
+}
+
+.bt-section-title {
+  font-family: var(--font-serif), serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #2c382e;
+  margin: 6px 0 26px;
+}
+
+.bt-section-desc {
+  font-size: 0.88rem;
+  color: #556657;
+  line-height: 1.7;
+  max-width: 350px;
+  margin: -12px auto 26px;
+}
+
+/* === MEMPELAI 2 KOLOM === */
+.bt-couple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.bt-person-card {
+  background: #ffffff;
+  border: 1px solid #dce6da;
+  border-radius: 80px 80px 20px 20px;
+  padding: 26px 14px 22px;
+  box-shadow: 0 8px 20px rgba(44, 56, 46, 0.04);
+}
+
+.bt-monogram-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #edf3eb;
+  border: 1px solid #c9d8c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif), serif;
+  font-size: 1.45rem;
+  color: #3f5541;
+}
+
+.bt-role {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #718773;
+  margin-bottom: 6px;
+}
+
+.bt-person-card h3 {
+  font-family: var(--font-serif), serif;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: #2c382e;
+  margin-bottom: 8px;
+}
+
+.bt-person-card p {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #5f7061;
+}
+
+@media (max-width: 360px) {
+  .bt-couple-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === LINIMASA ACARA (TIMELINE) === */
+.bt-timeline {
+  position: relative;
+  text-align: left;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bt-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  bottom: 18px;
+  width: 1.5px;
+  background: #bfd0bd;
+}
+
+.bt-timeline-item {
+  position: relative;
+}
+
+.bt-timeline-dot {
+  position: absolute;
+  left: -25px;
+  top: 22px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #4e6650;
+  border: 3px solid #f2f6f0;
+  box-shadow: 0 0 0 1px #4e6650;
+}
+
+.bt-timeline-card {
+  background: #ffffff;
+  border: 1px solid #dce6da;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.bt-event-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4e6650;
+  background: #edf3eb;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.bt-timeline-card h3 {
+  font-family: var(--font-serif), serif;
+  font-size: 1.2rem;
+  color: #2c382e;
+  margin-bottom: 4px;
+}
+
+.bt-event-time {
+  font-size: 0.85rem;
+  color: #5c6e5e;
+  margin-bottom: 6px;
+}
+
+.bt-event-loc {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2c382e;
+}
+
+.bt-btn-map {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #4e6650;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* === GALERI BINGKAI KUBAH === */
+.bt-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.bt-gallery-item {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #e4ebe2;
+  border: 1px solid #dce6da;
+}
+
+.bt-gallery-arch {
+  border-radius: 120px 120px 16px 16px;
+}
+
+.bt-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.bt-gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* === AMPLOP DIGITAL === */
+.bt-gift-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bt-gift-card {
+  background: #ffffff;
+  border: 1px solid #d5e1d3;
+  border-radius: 18px;
+  padding: 18px 20px;
+  text-align: left;
+}
+
+.bt-gift-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #d5e1d3;
+}
+
+.bt-gift-bank {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4e6650;
+}
+
+.bt-btn-copy {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #4e6650;
+  background: #ffffff;
+  color: #4e6650;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bt-btn-copy:hover {
+  background: #4e6650;
+  color: #ffffff;
+}
+
+.bt-gift-rek {
+  font-family: var(--font-serif), serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #2c382e;
+}
+
+.bt-gift-owner {
+  font-size: 0.84rem;
+  color: #5c6e5e;
+  margin-top: 2px;
+}
+
+/* === RSVP & UCAPAN === */
+.bt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f2f6f0;
+  border: 1px solid #dce6da;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.bt-form input,
+.bt-form select,
+.bt-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5e1d3;
+  border-radius: 14px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #2c382e;
+  outline: none;
+}
+
+.bt-form input:focus,
+.bt-form select:focus,
+.bt-form textarea:focus {
+  border-color: #4e6650;
+}
+
+.bt-btn-submit {
+  margin-top: 4px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #4e6650;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bt-btn-submit:hover {
+  background: #394d3b;
+}
+
+.bt-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bt-wishes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 340px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.bt-status {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7d6d;
+}
+
+.bt-wish-card {
+  background: #ffffff;
+  border: 1px solid #e1eae0;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.bt-wish-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.bt-wish-head strong {
+  font-size: 0.9rem;
+  color: #2c382e;
+}
+
+.bt-wish-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.bt-wish-pill.is-yes {
+  background: #e6f2e8;
+  color: #2c5e38;
+}
+
+.bt-wish-pill.is-no {
+  background: #f6e7e7;
+  color: #8f3434;
+}
+
+.bt-wish-card p {
+  font-size: 0.86rem;
+  color: #4b5c4d;
+  line-height: 1.6;
+}
+
+/* === FOOTER === */
+.bt-footer {
+  padding: 46px 28px;
+  text-align: center;
+  background: #eff4ed;
+  border-top: 1px solid #dce6da;
+}
+
+.bt-footer p {
+  font-size: 0.84rem;
+  color: #5c6e5e;
+  max-width: 320px;
+  margin: 4px auto 12px;
+}
+
+.bt-footer strong {
+  font-family: var(--font-serif), serif;
+  font-size: 1.55rem;
+  color: #2c382e;
+}
+
+/* === LIGHTBOX === */
+.bt-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(24, 32, 25, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.bt-lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.bt-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 2rem;
+  cursor: pointer;
+}

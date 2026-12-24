@@ -1,4 +1,5 @@
 :root {
+  /* Default: Tema Klasik Krem */
   --bg-page: #eae6df;
   --bg-card: #faf8f5;
   --surface: #ffffff;
@@ -7,6 +8,19 @@
   --text-main: #2d2a26;
   --text-muted: #6e685f;
   --border: #e2dcd2;
+
+  /* Variabel tambahan untuk cover, hero, dan amplop */
+  --cover-bg: linear-gradient(160deg, #3a3228 0%, #1f1b16 100%);
+  --cover-text: #faf8f5;
+  --cover-accent: #cbb89d;
+  --cover-muted: #d6cfc5;
+  --hero-glow: #f0ebe1;
+  --badge-bg: #ede6da;
+
+  /* Bentuk sudut (radius) */
+  --radius-card: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
 }
 
 * {
@@ -31,6 +45,8 @@ h1, h2, h3 {
   display: flex;
   justify-content: center;
   min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-main);
 }
 
 .invitation-container {
@@ -46,8 +62,8 @@ h1, h2, h3 {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: linear-gradient(160deg, #3a3228 0%, #1f1b16 100%);
-  color: #faf8f5;
+  background: var(--cover-bg);
+  color: var(--cover-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,7 +86,7 @@ h1, h2, h3 {
   font-size: 0.75rem;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #cbb89d;
+  color: var(--cover-accent);
   margin-bottom: 8px;
 }
 
@@ -82,7 +98,7 @@ h1, h2, h3 {
 .guest-box {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 16px 20px;
   margin-bottom: 24px;
 }
@@ -90,7 +106,7 @@ h1, h2, h3 {
 .guest-box span {
   display: block;
   font-size: 0.8rem;
-  color: #d6cfc5;
+  color: var(--cover-muted);
   margin-bottom: 4px;
 }
 
@@ -105,7 +121,7 @@ h1, h2, h3 {
   color: #ffffff;
   border: none;
   padding: 12px 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -128,7 +144,7 @@ h1, h2, h3 {
   border: 1px solid var(--primary);
   color: var(--primary);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -156,7 +172,7 @@ h1, h2, h3 {
 }
 
 .hero-section {
-  background: radial-gradient(circle at top, #f0ebe1, var(--bg-card));
+  background: radial-gradient(circle at top, var(--hero-glow), var(--bg-card));
   padding-top: 64px;
 }
 
@@ -167,9 +183,9 @@ h1, h2, h3 {
 .date-badge {
   display: inline-block;
   padding: 6px 16px;
-  background-color: #ede6da;
+  background-color: var(--badge-bg);
   color: var(--primary-dark);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 24px;
@@ -181,16 +197,23 @@ h1, h2, h3 {
   font-style: italic;
 }
 
-.section-title {
+.section-title,
+.gallery-section h2,
+.gift-section h2 {
   font-size: 1.75rem;
   color: var(--primary-dark);
   margin-bottom: 24px;
 }
 
+.gallery-section h2,
+.gift-section h2 {
+  margin-bottom: 8px;
+}
+
 .card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 24px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
@@ -219,7 +242,7 @@ h1, h2, h3 {
   background-color: var(--primary);
   color: #fff;
   padding: 12px 8px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 
 .time-box span {
@@ -262,9 +285,10 @@ h1, h2, h3 {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.9rem;
+  color: var(--text-main);
   background-color: var(--bg-card);
 }
 
@@ -286,7 +310,7 @@ h1, h2, h3 {
 .wish-item {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 14px;
   font-size: 0.88rem;
 }
@@ -301,7 +325,7 @@ h1, h2, h3 {
 .badge {
   font-size: 0.72rem;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
 }
 
@@ -330,17 +354,17 @@ h1, h2, h3 {
   color: var(--primary-dark);
 }
 
-
 /* === GALERI PRE-WEDDING === */
 .gallery-section,
 .gift-section {
   padding: 48px 20px;
   text-align: center;
+  border-bottom: 1px solid var(--border);
 }
 
 .section-desc {
   font-size: 0.9rem;
-  color: #6b5e51;
+  color: var(--text-muted);
   margin: 8px auto 24px;
   max-width: 340px;
   line-height: 1.6;
@@ -355,9 +379,9 @@ h1, h2, h3 {
 .gallery-item {
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  background-color: #e9e4db;
+  background-color: var(--border);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
@@ -410,11 +434,11 @@ h1, h2, h3 {
 }
 
 .gift-card {
-  background: #ffffff;
-  border: 1px solid #e7e1d7;
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   padding: 20px;
-  box-shadow: 0 4px 12px rgba(74, 59, 44, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 .gift-bank {
@@ -423,10 +447,10 @@ h1, h2, h3 {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #685844;
-  background: #f3efe8;
+  color: var(--primary-dark);
+  background: var(--badge-bg);
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   margin-bottom: 10px;
 }
 
@@ -434,13 +458,13 @@ h1, h2, h3 {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #3d3024;
+  color: var(--text-main);
   margin: 4px 0;
 }
 
 .gift-name {
   font-size: 0.9rem;
-  color: #6b5e51;
+  color: var(--text-muted);
   margin-bottom: 16px;
 }
 
@@ -448,15 +472,65 @@ h1, h2, h3 {
   width: 100%;
   padding: 11px 16px;
   border: none;
-  border-radius: 999px;
-  background-color: #685844;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .btn-copy:hover {
-  opacity: 0.9;
+  background-color: var(--primary-dark);
+}
+
+/* =========================================
+   VARIASI TEMA MULTI-DESAIN
+   ========================================= */
+
+/* Tema 2: Sage Elegan (Nuansa Hijau Lembut & Sudut Membulat) */
+.app-wrapper[data-theme="sage-elegan"] {
+  --bg-page: #dde5dc;
+  --bg-card: #f6f9f5;
+  --surface: #ffffff;
+  --primary: #556b56;
+  --primary-dark: #3a4c3b;
+  --text-main: #243025;
+  --text-muted: #5c6c5d;
+  --border: #d2dfd1;
+
+  --cover-bg: linear-gradient(160deg, #2f3e30 0%, #19241a 100%);
+  --cover-text: #f6f9f5;
+  --cover-accent: #b7cdb8;
+  --cover-muted: #d2dfd2;
+  --hero-glow: #e7efe6;
+  --badge-bg: #e2ece1;
+
+  --radius-card: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+}
+
+/* Tema 3: Minimalis Monokrom (Putih-Hitam Editorial & Sudut Tegas) */
+.app-wrapper[data-theme="minimalis-monokrom"] {
+  --bg-page: #e5e5e5;
+  --bg-card: #ffffff;
+  --surface: #fafafa;
+  --primary: #18181b;
+  --primary-dark: #09090b;
+  --text-main: #18181b;
+  --text-muted: #52525b;
+  --border: #d4d4d8;
+
+  --cover-bg: linear-gradient(160deg, #27272a 0%, #09090b 100%);
+  --cover-text: #fafafa;
+  --cover-accent: #a1a1aa;
+  --cover-muted: #d4d4d8;
+  --hero-glow: #f4f4f5;
+  --badge-bg: #f4f4f5;
+
+  --radius-card: 4px;
+  --radius-sm: 4px;
+  --radius-pill: 4px;
 }

@@ -1,6 +1,8 @@
 export const clients = {
   "dimas-nabila": {
     slug: "dimas-nabila",
+    tema: "klasik-krem",
+    labelTema: "Klasik Krem",
     namaPanggilanPria: "Dimas",
     namaPanggilanWanita: "Nabila",
     namaLengkapPria: "Dimas Aditya, S.Kom.",
@@ -43,8 +45,12 @@ export const clients = {
     ],
   },
 
+
+
   "andi-siti": {
     slug: "andi-siti",
+    tema: "sage-elegan",
+    labelTema: "Botanical Arch",
     namaPanggilanPria: "Andi",
     namaPanggilanWanita: "Siti",
     namaLengkapPria: "Andi Pratama, S.T.",
@@ -83,6 +89,54 @@ export const clients = {
         bank: "Bank BNI",
         noRek: "665544332211",
         atasNama: "Siti Rahmawati",
+      },
+    ],
+  },
+
+
+
+  "raka-dina": {
+    slug: "raka-dina",
+    tema: "minimalis-monokrom",
+    labelTema: "Editorial Magazine",
+    namaPanggilanPria: "Raka",
+    namaPanggilanWanita: "Dina",
+    namaLengkapPria: "Raka Mahendra, S.Ars.",
+    orangTuaPria: "Putra dari Bpk. Joko & Ibu Endang",
+    namaLengkapWanita: "Dina Permata, S.Ds.",
+    orangTuaWanita: "Putri dari Bpk. Wahyu & Ibu Lestari",
+    tanggalTampil: "Minggu, 14 Februari 2027",
+    targetCountdown: "2027-02-14T09:00:00",
+    akad: {
+      tanggal: "Minggu, 14 Februari 2027",
+      waktu: "Pukul 09.00 - 10.30 WIB",
+      lokasi: "The Heritage Palace, Sukoharjo",
+      mapsUrl: "https://maps.google.com",
+    },
+    resepsi: {
+      tanggal: "Minggu, 14 Februari 2027",
+      waktu: "Pukul 11.30 - 15.00 WIB",
+      lokasi: "Alila Hotel Ballroom, Surakarta",
+      mapsUrl: "https://maps.google.com",
+    },
+    musik: "/music.mp3",
+    ogImage: "/images/prewed-3.jpeg",
+    galeri: [
+      "/images/prewed-3.jpeg",
+      "/images/prewed-4.jpeg",
+      "/images/prewed-1.jpeg",
+      "/images/prewed-2.jpeg",
+    ],
+    rekening: [
+      {
+        bank: "Bank BCA",
+        noRek: "5544332211",
+        atasNama: "Raka Mahendra",
+      },
+      {
+        bank: "Bank BSI",
+        noRek: "7788990011",
+        atasNama: "Dina Permata",
       },
     ],
   },

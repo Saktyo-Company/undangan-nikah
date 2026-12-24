@@ -29,6 +29,7 @@ export default function WeddingInvitation({ client }) {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   const coupleName = `${client.namaPanggilanPria} & ${client.namaPanggilanWanita}`;
+  const activeTheme = client.tema || "klasik-krem";
 
   const handleCopyRekening = (noRek) => {
     navigator.clipboard.writeText(noRek);
@@ -137,7 +138,7 @@ export default function WeddingInvitation({ client }) {
   };
 
   return (
-    <main className="app-wrapper">
+    <main className="app-wrapper" data-theme={activeTheme}>
       <audio ref={audioRef} src={client.musik} loop />
 
       {/* COVER UNDANGAN */}

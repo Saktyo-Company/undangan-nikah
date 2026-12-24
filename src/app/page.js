@@ -29,6 +29,9 @@ export default function HomePage() {
                 className="demo-thumb"
               />
               <div className="demo-body">
+                <span className="demo-theme">
+                  Tema: {client.labelTema || "Klasik Krem"}
+                </span>
                 <h2>{coupleName}</h2>
                 <p className="demo-date">{client.tanggalTampil}</p>
 
