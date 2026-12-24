@@ -1,6 +1,7 @@
 export const clients = {
   "dimas-nabila": {
     slug: "dimas-nabila",
+    isDemo: true,
     tema: "klasik-krem",
     labelTema: "Klasik Krem",
     namaPanggilanPria: "Dimas",
@@ -47,8 +48,10 @@ export const clients = {
 
 
 
+
   "andi-siti": {
     slug: "andi-siti",
+    isDemo: true,
     tema: "sage-elegan",
     labelTema: "Botanical Arch",
     namaPanggilanPria: "Andi",
@@ -95,8 +98,10 @@ export const clients = {
 
 
 
+
   "raka-dina": {
     slug: "raka-dina",
+    isDemo: true,
     tema: "minimalis-monokrom",
     labelTema: "Editorial Magazine",
     namaPanggilanPria: "Raka",

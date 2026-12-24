@@ -1,0 +1,339 @@
+.pk-page {
+  min-height: 100vh;
+  background-color: #faf8f5;
+  color: #24201c;
+  font-family: var(--font-sans), sans-serif;
+  padding: 36px 0 72px;
+}
+
+.pk-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HEADER */
+.pk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #e5dfd5;
+}
+
+.pk-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #7c6848;
+  margin-bottom: 6px;
+}
+
+.pk-header h1 {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  color: #24201c;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.pk-meta {
+  font-size: 0.9rem;
+  color: #6b6359;
+}
+
+/* GRID */
+.pk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pk-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.pk-card {
+  background: #ffffff;
+  border: 1px solid #e5dfd5;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(36, 32, 28, 0.04);
+}
+
+.pk-card-sticky {
+  position: sticky;
+  top: 24px;
+}
+
+.pk-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pk-card h2 {
+  font-family: var(--font-serif), serif;
+  font-size: 1.25rem;
+  color: #24201c;
+  margin-bottom: 4px;
+}
+
+.pk-help {
+  font-size: 0.85rem;
+  color: #6b6359;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.pk-help code {
+  background: #f3efe8;
+  color: #7c6848;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.pk-badge {
+  background: #f3efe8;
+  color: #24201c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pk-progress {
+  font-size: 0.84rem;
+  color: #6b6359;
+}
+
+/* TEXTAREA & PRESETS */
+.pk-textarea {
+  width: 100%;
+  border: 1px solid #d9d0c3;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #24201c;
+  background: #fcfbf9;
+  resize: vertical;
+}
+
+.pk-textarea:focus {
+  outline: none;
+  border-color: #7c6848;
+  background: #ffffff;
+}
+
+.pk-textarea-msg {
+  font-size: 0.85rem;
+}
+
+.pk-input-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.pk-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pk-preset-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #d9d0c3;
+  background: #faf8f5;
+  color: #4d463e;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pk-preset-btn.is-active {
+  background: #24201c;
+  color: #faf8f5;
+  border-color: #24201c;
+}
+
+/* TOMBOL */
+.pk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pk-btn-outline {
+  background: transparent;
+  color: #24201c;
+  border-color: #c9bfb0;
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+
+.pk-btn-outline:hover {
+  background: #f3efe8;
+  border-color: #24201c;
+}
+
+.pk-btn-wa {
+  background: #1f7a4c;
+  color: #ffffff;
+}
+
+.pk-btn-wa:hover {
+  background: #18623d;
+}
+
+.pk-btn-soft {
+  background: #f3efe8;
+  color: #24201c;
+  border-color: #e2dbd0;
+}
+
+.pk-btn-soft:hover {
+  background: #e8e1d5;
+}
+
+.pk-link-danger,
+.pk-link-muted {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.pk-link-danger {
+  color: #a63d3d;
+}
+
+.pk-link-muted {
+  color: #6b6359;
+}
+
+/* DAFTAR HASIL TAMU */
+.pk-empty {
+  border: 1px dashed #d5cbbe;
+  border-radius: 14px;
+  padding: 32px 20px;
+  text-align: center;
+  background: #faf8f5;
+  color: #6b6359;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.pk-guest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 68vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.pk-guest-item {
+  border: 1px solid #e7e0d5;
+  border-radius: 14px;
+  padding: 14px;
+  background: #fcfbf9;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pk-guest-item.is-sent {
+  background: #f2f8f4;
+  border-color: #c4e0ce;
+}
+
+.pk-guest-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.pk-guest-name-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #24201c;
+}
+
+.pk-guest-num {
+  font-size: 0.82rem;
+  color: #7c6848;
+  font-weight: 700;
+}
+
+.pk-status-pill {
+  border: 1px solid #d9d0c3;
+  background: #ffffff;
+  color: #6b6359;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pk-status-pill.is-sent {
+  background: #1f7a4c;
+  color: #ffffff;
+  border-color: #1f7a4c;
+}
+
+.pk-guest-url {
+  font-size: 0.76rem;
+  color: #7b7368;
+  word-break: break-all;
+  margin-bottom: 12px;
+}
+
+.pk-guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .pk-guest-actions .pk-btn {
+    flex: 1;
+  }
+}

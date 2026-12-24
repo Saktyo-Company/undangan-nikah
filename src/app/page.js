@@ -4,7 +4,7 @@ import "./home.css";
 
 // === PENGATURAN UTAMA USAHA ANDA (UBAH DI SINI) ===
 const BRAND_NAME = "Digital Nest";
-const WHATSAPP_NUMBER = "6281996023287"; 
+const WHATSAPP_NUMBER = "6281996023287";
 
 function createWaLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -118,7 +118,9 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  const clientList = Object.values(clients);
+  const demoClients = Object.values(clients).filter(
+    (client) => client.isDemo === true,
+  );
 
   return (
     <div className="lp-page">
@@ -138,7 +140,7 @@ export default function HomePage() {
 
           <a
             href={createWaLink(
-              `Halo ${BRAND_NAME}, saya ingin konsultasi pemesanan undangan pernikahan digital.`
+              `Halo ${BRAND_NAME}, saya ingin konsultasi pemesanan undangan pernikahan digital.`,
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -154,7 +156,8 @@ export default function HomePage() {
         <div className="lp-wrap lp-hero-inner">
           <span className="lp-eyebrow">JASA UNDANGAN PERNIKAHAN DIGITAL</span>
           <h1 className="lp-hero-title">
-            Undangan Pernikahan Digital yang <em>Elegan</em>, Cepat, dan Berkesan
+            Undangan Pernikahan Digital yang <em>Elegan</em>, Cepat, dan
+            Berkesan
           </h1>
           <p className="lp-hero-desc">
             Bagikan kabar bahagia Anda dengan desain berkelas yang rapi di semua
@@ -168,7 +171,7 @@ export default function HomePage() {
             </a>
             <a
               href={createWaLink(
-                `Halo ${BRAND_NAME}, saya ingin tanya-tanya tentang jasa undangan pernikahan digital.`
+                `Halo ${BRAND_NAME}, saya ingin tanya-tanya tentang jasa undangan pernikahan digital.`,
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -208,7 +211,7 @@ export default function HomePage() {
           </div>
 
           <div className="lp-catalog-grid">
-            {clientList.map((client) => {
+            {demoClients.map((client) => {
               const coupleName = `${client.namaPanggilanPria} & ${client.namaPanggilanWanita}`;
               const themeLabel = client.labelTema || "Klasik Krem";
 
@@ -234,7 +237,7 @@ export default function HomePage() {
                       </Link>
                       <a
                         href={createWaLink(
-                          `Halo ${BRAND_NAME}, saya tertarik memesan undangan digital dengan tema "${themeLabel}". Boleh info detailnya?`
+                          `Halo ${BRAND_NAME}, saya tertarik memesan undangan digital dengan tema "${themeLabel}". Boleh info detailnya?`,
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -308,7 +311,7 @@ export default function HomePage() {
 
                 <a
                   href={createWaLink(
-                    `Halo ${BRAND_NAME}, saya ingin memesan ${pkg.name} (${pkg.price}). Bagaimana langkah selanjutnya?`
+                    `Halo ${BRAND_NAME}, saya ingin memesan ${pkg.name} (${pkg.price}). Bagaimana langkah selanjutnya?`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -358,7 +361,7 @@ export default function HomePage() {
           </p>
           <a
             href={createWaLink(
-              `Halo ${BRAND_NAME}, saya ingin konsultasi dan pesan undangan pernikahan digital.`
+              `Halo ${BRAND_NAME}, saya ingin konsultasi dan pesan undangan pernikahan digital.`,
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -380,7 +383,6 @@ export default function HomePage() {
           <div className="lp-footer-links">
             <a href="#katalog">Katalog</a>
             <a href="#harga">Harga</a>
-            <Link href="/kirim">Generator Sebar WA</Link>
           </div>
         </div>
       </footer>
